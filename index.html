@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metronome</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/audio.js" defer></script>
+<script src="js/dial.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="title">Metro<span>nome</span></span>
+  <span class="hint">Space：開始/停止 ／ ↑↓：BPM ±1（Shiftで ±10）</span>
+</header>
+
+<main class="layout">
+
+  <!-- ダイヤル -->
+  <section class="stage">
+    <div class="dial-wrap">
+      <svg id="dial" viewBox="0 0 400 400" role="img" aria-label="メトロノームのダイヤル"></svg>
+    </div>
+    <button class="start-btn" id="btnStart">▶ Start</button>
+    <p class="stage-hint">目盛りをクリックでアクセントON/OFF</p>
+  </section>
+
+  <!-- 設定 -->
+  <aside class="panel">
+
+    <div class="group">
+      <div class="group-label">BPM</div>
+      <div class="bpm-row">
+        <button class="btn" data-bpm="-10">-10</button>
+        <button class="btn" data-bpm="-1">-1</button>
+        <input type="number" id="bpmInput" min="20" max="300" value="120">
+        <button class="btn" data-bpm="1">+1</button>
+        <button class="btn" data-bpm="10">+10</button>
+      </div>
+      <input type="range" id="bpmRange" min="20" max="300" step="1" value="120">
+    </div>
+
+    <div class="group">
+      <div class="group-label">拍子</div>
+      <div class="ts-row">
+        <div class="stepper">
+          <button class="btn" id="beatsMinus">-</button>
+          <span id="beatsVal">4</span>
+          <button class="btn" id="beatsPlus">+</button>
+        </div>
+        <span class="slash">/</span>
+        <div class="seg" id="denomSeg"></div>
+      </div>
+      <div class="seg chips" id="presets"></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">分割クリック</div>
+      <div class="seg" id="subdivSeg"></div>
+      <p class="note">1拍を何分割して鳴らすか。4分音符が1拍なら、2分割＝8分音符、3連＝3連符、4分割＝16分音符。</p>
+    </div>
+
+    <div class="group">
+      <div class="group-label">アクセント</div>
+      <div class="accent-row" id="accentRow"></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">音量</div>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+    </div>
+
+  </aside>
+</main>
+
+</body>
+</html>
